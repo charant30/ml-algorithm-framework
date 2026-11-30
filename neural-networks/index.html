@@ -95,6 +95,43 @@
       </div>
     </section>
 
+    <section class="section" aria-label="How these components were classified">
+      <div class="section-header">
+        <h2>How These Components Were Classified</h2>
+        <p>
+          The six required components are grouped by the job they do in a working network, matching both the assignment
+          taxonomy and the controls you adjust in TensorFlow Playground.
+        </p>
+      </div>
+
+      <div class="classify-grid">
+        <article class="classify-card">
+          <div class="classify-kicker">Group 1</div>
+          <h3>Architecture building blocks</h3>
+          <p><strong>Layers, neurons, and weights</strong> define structure: which units exist, how they are stacked, and how strongly they connect.</p>
+          <p class="classify-note">Playground mirror: network shape (layer and neuron counts) plus connection thickness for weights.</p>
+        </article>
+        <article class="classify-card">
+          <div class="classify-kicker">Group 2</div>
+          <h3>Computation and nonlinearity</h3>
+          <p><strong>Activation functions</strong> turn weighted sums into nonlinear signals so the model can learn curved boundaries instead of a single linear map.</p>
+          <p class="classify-note">Playground mirror: Activation dropdown (ReLU, tanh, sigmoid, and related options).</p>
+        </article>
+        <article class="classify-card">
+          <div class="classify-kicker">Group 3</div>
+          <h3>Learning signal</h3>
+          <p><strong>Loss functions</strong> score the gap between predictions and true labels, giving training a clear objective to minimize.</p>
+          <p class="classify-note">Playground mirror: training and test loss curves that update each epoch.</p>
+        </article>
+        <article class="classify-card">
+          <div class="classify-kicker">Group 4</div>
+          <h3>Parameter update</h3>
+          <p><strong>Optimization algorithms</strong> use loss gradients to adjust weights so the next forward pass improves.</p>
+          <p class="classify-note">Playground mirror: learning rate and the continuous weight updates while training runs.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section" id="components" aria-label="Neural network components">
       <div class="section-header">
         <h2>Six Core Components</h2>
@@ -105,6 +142,95 @@
       </div>
 
       <div class="component-grid" id="component-grid"></div>
+    </section>
+
+    <section class="section" aria-label="How components relate">
+      <div class="section-header">
+        <h2>How Components Relate: Forward Pass and Learning Loop</h2>
+        <p>
+          Structure components carry a forward prediction. Training components measure error and update weights.
+          Together they form one closed loop you can watch in Playground.
+        </p>
+      </div>
+
+      <div class="relate-shell">
+        <figure class="relate-figure">
+          <svg class="relate-svg" viewBox="0 0 960 280" role="img" aria-labelledby="relate-title relate-desc">
+            <title id="relate-title">Neural network component relationship diagram</title>
+            <desc id="relate-desc">
+              Forward path: Layers contain Neurons, Neurons use Weights, Weights feed Activations, Activations produce Output.
+              Learning path: Output compared by Loss, Loss drives Optimizers, Optimizers update Weights.
+            </desc>
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"></path>
+              </marker>
+              <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#b45309"></path>
+              </marker>
+            </defs>
+
+            <text x="24" y="28" class="lane-label">Forward pass</text>
+            <rect x="24" y="44" width="130" height="54" rx="12" fill="#d7f3ef" stroke="#0f766e" stroke-width="1.5"></rect>
+            <text x="89" y="76" text-anchor="middle" class="box-label">Layers</text>
+
+            <line x1="154" y1="71" x2="196" y2="71" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
+
+            <rect x="196" y="44" width="130" height="54" rx="12" fill="#dff6fb" stroke="#0891b2" stroke-width="1.5"></rect>
+            <text x="261" y="76" text-anchor="middle" class="box-label">Neurons</text>
+
+            <line x1="326" y1="71" x2="368" y2="71" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
+
+            <rect x="368" y="44" width="130" height="54" rx="12" fill="#e8eef5" stroke="#334155" stroke-width="1.5"></rect>
+            <text x="433" y="76" text-anchor="middle" class="box-label">Weights</text>
+
+            <line x1="498" y1="71" x2="540" y2="71" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
+
+            <rect x="540" y="44" width="150" height="54" rx="12" fill="#ffedd5" stroke="#b45309" stroke-width="1.5"></rect>
+            <text x="615" y="76" text-anchor="middle" class="box-label">Activations</text>
+
+            <line x1="690" y1="71" x2="732" y2="71" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
+
+            <rect x="732" y="44" width="130" height="54" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"></rect>
+            <text x="797" y="76" text-anchor="middle" class="box-label">Output</text>
+
+            <text x="24" y="150" class="lane-label">Learning loop</text>
+            <rect x="540" y="166" width="130" height="54" rx="12" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"></rect>
+            <text x="605" y="198" text-anchor="middle" class="box-label">Loss</text>
+
+            <rect x="732" y="166" width="160" height="54" rx="12" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"></rect>
+            <text x="812" y="198" text-anchor="middle" class="box-label">Optimizers</text>
+
+            <path d="M797 98 V150" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#arrow-amber)"></path>
+            <line x1="670" y1="193" x2="732" y2="193" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"></line>
+            <path d="M812 220 C812 250 433 250 433 98" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#arrow-amber)"></path>
+            <text x="620" y="268" text-anchor="middle" class="caption-label">Optimizers update Weights for the next forward pass</text>
+          </svg>
+          <figcaption class="sr-only">
+            Layers feed neurons, neurons apply weights, weights pass through activations to create an output.
+            Loss scores that output, optimizers use the loss to update weights, and training repeats.
+          </figcaption>
+        </figure>
+
+        <ul class="relate-captions">
+          <li>
+            <strong>Boundary changes</strong>
+            Altering layers, neurons, weights, or activations reshapes the orange/blue decision surface during the forward pass.
+          </li>
+          <li>
+            <strong>Loss curve</strong>
+            Loss compares output predictions with true labels each epoch and shows whether the model is improving or overfitting.
+          </li>
+          <li>
+            <strong>Learning rate</strong>
+            Optimizers step weights using loss gradients. A moderate rate (about 0.03 in demos) converges; too high makes loss bounce.
+          </li>
+          <li>
+            <strong>Closed loop</strong>
+            Updated weights immediately change the next forward pass, so structure and training are never separate systems.
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section class="section" aria-label="Playground insights and summary">
@@ -145,15 +271,15 @@
           <div class="summary-points">
             <article>
               <h4>Makes the invisible visible</h4>
-              <p>Weights, activations, and loss are abstract until you see layers, connections, and decision boundaries update over epochs.</p>
+              <p>Layers, neurons, weights, activations, and loss stay abstract until you watch connections and decision boundaries update over epochs.</p>
             </article>
             <article>
               <h4>Connects structure to performance</h4>
-              <p>Architecture choices (depth, width, features) directly change training time, complexity, and final test loss.</p>
+              <p>Depth, width, features, and activation choice change training time, model complexity, and the final train/test loss pair.</p>
             </article>
             <article>
               <h4>Supports better model decisions</h4>
-              <p>Understanding each component helps you diagnose underfitting, overfitting, unstable learning rates, and weak feature sets.</p>
+              <p>Knowing each of the six components helps diagnose underfitting, overfitting, unstable learning rates, and weak feature sets before adding more capacity.</p>
             </article>
           </div>
 
@@ -163,7 +289,7 @@
               <div class="mini-node"></div>
               <div class="mini-node"></div>
             </div>
-            <div class="mini-col hidden">
+            <div class="mini-col mid">
               <span>Hidden</span>
               <div class="mini-node"></div>
               <div class="mini-node"></div>
@@ -178,6 +304,7 @@
         </article>
       </div>
     </section>
+
   </main>
 
   <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -192,6 +319,10 @@
         <div class="modal-block">
           <h4>Function in the Network</h4>
           <p id="modal-function"></p>
+        </div>
+        <div class="modal-block">
+          <h4>Relates To</h4>
+          <p id="modal-relates"></p>
         </div>
         <div class="modal-block">
           <h4>Playground Connection</h4>
@@ -223,6 +354,7 @@
         blurb: "Grouped stages of neurons (input, hidden, output) that transform data step by step.",
         definition: "A layer is a collection of neurons that receive the same type of incoming information and pass transformed signals to the next stage.",
         fn: "Layers create depth. Input layers accept features, hidden layers build intermediate representations, and the output layer produces the final prediction.",
+        relates: "Contains neurons and organizes the path that weights and activations travel from input features to the final output.",
         playground: "In Playground, adding or removing hidden layers changes how many sequential transformations the model can learn before producing an output boundary."
       },
       {
@@ -231,6 +363,7 @@
         blurb: "Tiny computing units that combine inputs, apply a bias, and fire through an activation.",
         definition: "A neuron (node) calculates a weighted sum of its inputs, adds a bias, and runs the result through an activation function to produce an output signal.",
         fn: "Neurons are the basic decision units. Individually they are simple; together they approximate complex patterns such as rings, spirals, or image features.",
+        relates: "Live inside layers, multiply incoming signals by weights, then pass results through an activation function.",
         playground: "Each square in a hidden layer is a neuron. Hovering a neuron shows its local decision pattern, which is later mixed into the final output."
       },
       {
@@ -239,6 +372,7 @@
         blurb: "Learned connection strengths that control how strongly one signal influences the next.",
         definition: "Weights are numeric parameters on connections between neurons. Positive weights amplify a signal; negative weights reverse it; near-zero weights mute it.",
         fn: "Training is largely the search for useful weights. Good weights route useful signals forward and suppress noise so predictions match labels.",
+        relates: "Connect neurons across layers and are the parameters optimizers update after loss is computed.",
         playground: "Line thickness and color show weight magnitude and sign. As training runs, connections thicken or fade while loss drops."
       },
       {
@@ -247,6 +381,7 @@
         blurb: "Nonlinear transforms (ReLU, tanh, sigmoid) that let networks learn curved decision boundaries.",
         definition: "An activation function transforms a neuron's weighted sum into its output. Common choices include ReLU, tanh, and sigmoid.",
         fn: "Without nonlinear activations, stacked layers collapse into one linear map. Activations enable the model to separate curved or interlocking classes.",
+        relates: "Applied after a neuron's weighted sum; their outputs become inputs to the next layer and shape the final decision boundary.",
         playground: "Switching activation (for example to tanh) changes how hidden neurons bend space, which is visible in the evolving orange/blue decision background."
       },
       {
@@ -255,6 +390,7 @@
         blurb: "Error meters that score how far predictions are from the true labels.",
         definition: "A loss function compares model predictions with ground-truth targets and returns a single error value the training process tries to minimize.",
         fn: "Loss turns learning into an optimization problem. Classification often uses cross-entropy style objectives; regression often uses squared error.",
+        relates: "Scores the output of the forward pass and supplies the signal optimizers use to adjust weights.",
         playground: "Training loss and test loss update each epoch. When they both fall, the model is fitting the pattern; a large train/test gap can signal overfitting."
       },
       {
@@ -263,6 +399,7 @@
         blurb: "Update rules (SGD, Adam) that adjust weights using gradients of the loss.",
         definition: "Optimizers define how parameters change after each batch: typically weight = weight - learning_rate * gradient, with optional momentum or adaptive rates.",
         fn: "Optimizers close the learning loop. They use backpropagation gradients to reduce loss efficiently without hand-tuning every weight.",
+        relates: "Read gradients of the loss and write updated weights, linking the learning signal back to network structure.",
         playground: "The learning rate control changes step size. A moderate rate (around 0.03 in demos) usually converges; an aggressive rate can make loss bounce."
       }
     ];
@@ -296,6 +433,7 @@
       document.getElementById("modal-title").textContent = item.title;
       document.getElementById("modal-definition").textContent = item.definition;
       document.getElementById("modal-function").textContent = item.fn;
+      document.getElementById("modal-relates").textContent = item.relates;
       document.getElementById("modal-playground").textContent = item.playground;
       modal.classList.remove("hidden");
       document.body.classList.add("modal-open");
