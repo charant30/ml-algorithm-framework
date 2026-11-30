@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neural Network Components: Visual Framework</title>
+  <meta name="description" content="Interactive portfolio artifact explaining neural network layers, neurons, weights, activation functions, loss functions, and optimization algorithms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#components">Skip to components</a>
+
+  <nav class="portfolio-nav" aria-label="Portfolio artifacts">
+    <div class="container inner">
+      <a class="nav-brand" href="../">ML Portfolio Artifacts</a>
+      <div class="nav-links">
+        <a href="../">1. Algorithm Types</a>
+        <a class="active" href="./">2. Neural Network Components</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Neural Network Components &amp; Functions</h1>
+        <p class="lede">
+          A visual presentation of how a neural network is built and trained:
+          <strong>layers</strong>, <strong>neurons</strong>, <strong>weights</strong>,
+          <strong>activation functions</strong>, <strong>loss functions</strong>, and
+          <strong>optimization algorithms</strong>, informed by hands-on practice in
+          <a href="https://playground.tensorflow.org" target="_blank" rel="noopener" style="color:#7dd3fc;">TensorFlow Playground</a>.
+        </p>
+        <div class="hero-meta" aria-label="Artifact focus">
+          <span class="pill">Portfolio Artifact 2</span>
+          <span class="pill">Architecture + Training Loop</span>
+          <span class="pill">Interactive Visual Framework</span>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img
+          src="assets/nn-architecture.jpg"
+          alt="Stylized neural network with input, hidden, and output layers connected by weighted lines"
+          width="960"
+          height="540"
+          loading="eager"
+        />
+      </figure>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" aria-label="Neural network architecture">
+      <div class="section-header">
+        <h2>Overall Architecture: How Data Flows</h2>
+        <p>
+          Click a stage to inspect its role. Information moves left to right: inputs are transformed
+          through hidden layers, then mapped to an output prediction.
+        </p>
+      </div>
+
+      <div class="arch-shell">
+        <div class="arch-flow" role="list">
+          <button class="arch-stage active" data-stage="input" role="listitem">
+            <div class="stage-kicker">Stage 1</div>
+            <h3>Input Layer</h3>
+            <div class="node-row" aria-hidden="true"><span class="node"></span><span class="node"></span><span class="node"></span></div>
+            <p>Receives features such as x1 and x2 (or engineered transforms) and passes them forward.</p>
+          </button>
+          <button class="arch-stage" data-stage="hidden" role="listitem">
+            <div class="stage-kicker">Stage 2</div>
+            <h3>Hidden Layers</h3>
+            <div class="node-row" aria-hidden="true"><span class="node"></span><span class="node"></span><span class="node"></span><span class="node"></span></div>
+            <p>Stacks of neurons that combine weighted inputs and apply nonlinear activations.</p>
+          </button>
+          <button class="arch-stage" data-stage="output" role="listitem">
+            <div class="stage-kicker">Stage 3</div>
+            <h3>Output Layer</h3>
+            <div class="node-row" aria-hidden="true"><span class="node"></span><span class="node"></span></div>
+            <p>Produces class scores or continuous predictions for the learning task.</p>
+          </button>
+          <button class="arch-stage" data-stage="train" role="listitem">
+            <div class="stage-kicker">Stage 4</div>
+            <h3>Train &amp; Update</h3>
+            <div class="node-row" aria-hidden="true"><span class="node"></span><span class="node"></span><span class="node"></span></div>
+            <p>Loss measures error; optimizers adjust weights so future predictions improve.</p>
+          </button>
+        </div>
+        <p class="arch-note" id="stage-detail">
+          Input layer: the network begins with numeric features. In TensorFlow Playground, selecting x1 and x2 feeds the model the raw coordinates of each point.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="components" aria-label="Neural network components">
+      <div class="section-header">
+        <h2>Six Core Components</h2>
+        <p>
+          Each card defines a required component, explains its function, and shows how it relates to the rest of the network.
+          Click any card for a fuller breakdown.
+        </p>
+      </div>
+
+      <div class="component-grid" id="component-grid"></div>
+    </section>
+
+    <section class="section" aria-label="Playground insights and summary">
+      <div class="section-header">
+        <h2>Playground Practice &amp; Key Insights</h2>
+        <p>
+          Insights below come from experimenting in TensorFlow Playground with different datasets, noise levels,
+          features, and neuron/layer counts, then connecting those observations to the components above.
+        </p>
+      </div>
+
+      <div class="insights">
+        <article class="insight-card">
+          <h3>What changed model behavior</h3>
+          <ul class="insight-list">
+            <li>
+              <strong>Dataset complexity</strong>
+              Concentric circles needed nonlinear features or deeper capacity. Linearly separable blobs converged faster with fewer neurons.
+            </li>
+            <li>
+              <strong>Noise and batch size</strong>
+              Higher noise slowed clean decision boundaries. Smaller batches made learning noisier; larger batches smoothed updates but could move more slowly.
+            </li>
+            <li>
+              <strong>Features and layers</strong>
+              Adding x1^2 / x2^2 helped circular patterns. Extra hidden neurons increased flexibility, but too many layers without useful features raised training time without clear gains.
+            </li>
+            <li>
+              <strong>Activation and learning rate</strong>
+              Tanh worked well for the playground classification demos. Learning rate around 0.03 balanced speed and stability; too high made loss oscillate.
+            </li>
+          </ul>
+          <a class="playground-link" href="https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.42&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false" target="_blank" rel="noopener">Open TensorFlow Playground setup</a>
+        </article>
+
+        <article class="summary-card">
+          <h3>Summary: Why visualization matters</h3>
+          <div class="summary-points">
+            <article>
+              <h4>Makes the invisible visible</h4>
+              <p>Weights, activations, and loss are abstract until you see layers, connections, and decision boundaries update over epochs.</p>
+            </article>
+            <article>
+              <h4>Connects structure to performance</h4>
+              <p>Architecture choices (depth, width, features) directly change training time, complexity, and final test loss.</p>
+            </article>
+            <article>
+              <h4>Supports better model decisions</h4>
+              <p>Understanding each component helps you diagnose underfitting, overfitting, unstable learning rates, and weak feature sets.</p>
+            </article>
+          </div>
+
+          <div class="mini-net" aria-hidden="true">
+            <div class="mini-col">
+              <span>Input</span>
+              <div class="mini-node"></div>
+              <div class="mini-node"></div>
+            </div>
+            <div class="mini-col hidden">
+              <span>Hidden</span>
+              <div class="mini-node"></div>
+              <div class="mini-node"></div>
+              <div class="mini-node"></div>
+              <div class="mini-node"></div>
+            </div>
+            <div class="mini-col out">
+              <span>Output</span>
+              <div class="mini-node"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" tabindex="-1">
+      <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+      <h3 id="modal-title"></h3>
+      <div class="modal-body">
+        <div class="modal-block">
+          <h4>Definition</h4>
+          <p id="modal-definition"></p>
+        </div>
+        <div class="modal-block">
+          <h4>Function in the Network</h4>
+          <p id="modal-function"></p>
+        </div>
+        <div class="modal-block">
+          <h4>Playground Connection</h4>
+          <p id="modal-playground"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Neural Network Components Visual Framework</p>
+      <p><a href="../">Back to Algorithm Types artifact</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const stages = {
+      input: "Input layer: the network begins with numeric features. In TensorFlow Playground, selecting x1 and x2 feeds the model the raw coordinates of each point.",
+      hidden: "Hidden layers: each neuron computes a weighted mix of incoming signals, then applies an activation. More neurons can model harder shapes, but also raise complexity.",
+      output: "Output layer: converts the final hidden representation into a prediction. For classification, the colored boundary shows the model's decision across the plane.",
+      train: "Train and update: predicted labels are compared with true labels using a loss. Optimizers then nudge weights so the next epoch reduces that error."
+    };
+
+    const components = [
+      {
+        id: "layers",
+        title: "Layers",
+        blurb: "Grouped stages of neurons (input, hidden, output) that transform data step by step.",
+        definition: "A layer is a collection of neurons that receive the same type of incoming information and pass transformed signals to the next stage.",
+        fn: "Layers create depth. Input layers accept features, hidden layers build intermediate representations, and the output layer produces the final prediction.",
+        playground: "In Playground, adding or removing hidden layers changes how many sequential transformations the model can learn before producing an output boundary."
+      },
+      {
+        id: "neurons",
+        title: "Neurons",
+        blurb: "Tiny computing units that combine inputs, apply a bias, and fire through an activation.",
+        definition: "A neuron (node) calculates a weighted sum of its inputs, adds a bias, and runs the result through an activation function to produce an output signal.",
+        fn: "Neurons are the basic decision units. Individually they are simple; together they approximate complex patterns such as rings, spirals, or image features.",
+        playground: "Each square in a hidden layer is a neuron. Hovering a neuron shows its local decision pattern, which is later mixed into the final output."
+      },
+      {
+        id: "weights",
+        title: "Weights",
+        blurb: "Learned connection strengths that control how strongly one signal influences the next.",
+        definition: "Weights are numeric parameters on connections between neurons. Positive weights amplify a signal; negative weights reverse it; near-zero weights mute it.",
+        fn: "Training is largely the search for useful weights. Good weights route useful signals forward and suppress noise so predictions match labels.",
+        playground: "Line thickness and color show weight magnitude and sign. As training runs, connections thicken or fade while loss drops."
+      },
+      {
+        id: "activations",
+        title: "Activation Functions",
+        blurb: "Nonlinear transforms (ReLU, tanh, sigmoid) that let networks learn curved decision boundaries.",
+        definition: "An activation function transforms a neuron's weighted sum into its output. Common choices include ReLU, tanh, and sigmoid.",
+        fn: "Without nonlinear activations, stacked layers collapse into one linear map. Activations enable the model to separate curved or interlocking classes.",
+        playground: "Switching activation (for example to tanh) changes how hidden neurons bend space, which is visible in the evolving orange/blue decision background."
+      },
+      {
+        id: "loss",
+        title: "Loss Functions",
+        blurb: "Error meters that score how far predictions are from the true labels.",
+        definition: "A loss function compares model predictions with ground-truth targets and returns a single error value the training process tries to minimize.",
+        fn: "Loss turns learning into an optimization problem. Classification often uses cross-entropy style objectives; regression often uses squared error.",
+        playground: "Training loss and test loss update each epoch. When they both fall, the model is fitting the pattern; a large train/test gap can signal overfitting."
+      },
+      {
+        id: "optimizers",
+        title: "Optimization Algorithms",
+        blurb: "Update rules (SGD, Adam) that adjust weights using gradients of the loss.",
+        definition: "Optimizers define how parameters change after each batch: typically weight = weight - learning_rate * gradient, with optional momentum or adaptive rates.",
+        fn: "Optimizers close the learning loop. They use backpropagation gradients to reduce loss efficiently without hand-tuning every weight.",
+        playground: "The learning rate control changes step size. A moderate rate (around 0.03 in demos) usually converges; an aggressive rate can make loss bounce."
+      }
+    ];
+
+    const icons = {
+      layers: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="10" width="18" height="4" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="16" width="18" height="4" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>`,
+      neurons: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="6" r="2" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="6" r="2" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="18" r="2" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="18" r="2" stroke="currentColor" stroke-width="2"/><path d="M7 7.5L9.5 10.2M17 7.5L14.5 10.2M7 16.5L9.5 13.8M17 16.5L14.5 13.8" stroke="currentColor" stroke-width="1.6"/></svg>`,
+      weights: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18L10 6M10 6L14 14M14 14L20 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6" r="2" fill="currentColor"/><circle cx="14" cy="14" r="2" fill="currentColor"/></svg>`,
+      activations: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 16C7 16 9 8 12 8s5 8 9 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 19h18" stroke="currentColor" stroke-width="1.5" opacity=".4"/></svg>`,
+      loss: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5v14h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 15l4-5 3 3 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      optimizers: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`
+    };
+
+    const grid = document.getElementById("component-grid");
+    const modal = document.getElementById("modal-overlay");
+    let lastFocus = null;
+
+    grid.innerHTML = components.map((item) => `
+      <article class="component-card" tabindex="0" data-id="${item.id}" aria-label="${item.title}">
+        <div class="icon">${icons[item.id]}</div>
+        <h3>${item.title}</h3>
+        <p>${item.blurb}</p>
+        <span class="more">View full explanation</span>
+      </article>
+    `).join("");
+
+    function openComponent(id) {
+      const item = components.find((c) => c.id === id);
+      if (!item) return;
+      lastFocus = document.activeElement;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-definition").textContent = item.definition;
+      document.getElementById("modal-function").textContent = item.fn;
+      document.getElementById("modal-playground").textContent = item.playground;
+      modal.classList.remove("hidden");
+      document.body.classList.add("modal-open");
+      document.getElementById("modal-close").focus();
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    grid.querySelectorAll(".component-card").forEach((card) => {
+      card.addEventListener("click", () => openComponent(card.dataset.id));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openComponent(card.dataset.id);
+        }
+      });
+    });
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
+    });
+
+    const stageDetail = document.getElementById("stage-detail");
+    document.querySelectorAll(".arch-stage").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".arch-stage").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        stageDetail.textContent = stages[btn.dataset.stage];
+      });
+    });
+  </script>
+</body>
+</html>
