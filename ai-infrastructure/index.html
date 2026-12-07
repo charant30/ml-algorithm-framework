@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Infrastructure: LLM Training Process &amp; Costs</title>
+  <meta name="description" content="Visual portfolio artifact illustrating generative AI LLM training steps and resource costs for data, compute, energy, and time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#pipeline">Skip to training pipeline</a>
+
+  <nav class="portfolio-nav" aria-label="Portfolio artifacts">
+    <div class="container inner">
+      <a class="nav-brand" href="../">ML Portfolio Artifacts</a>
+      <div class="nav-links">
+        <a href="../">1. Algorithm Types</a>
+        <a href="../neural-networks/">2. Neural Network Components</a>
+        <a class="active" href="./">3. AI Infrastructure</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>AI Infrastructure: Training Generative LLMs</h1>
+        <p class="lede">
+          A visual framework of the <strong>training process</strong> and
+          <strong>resource costs</strong> behind generative AI models such as GPT-4, LLaMA, Claude, and Gemini:
+          data pipelines, compute clusters, energy use, and calendar time.
+        </p>
+        <div class="hero-meta" aria-label="Artifact focus">
+          <span class="pill">Training Pipeline</span>
+          <span class="pill">Data · Compute · Energy · Time</span>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img
+          src="assets/ai-infra-hero.jpg"
+          alt="Stylized data-center and model diagram representing generative AI training infrastructure"
+          width="960"
+          height="540"
+          loading="eager"
+        />
+      </figure>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" aria-label="Training data and infrastructure">
+      <div class="section-header">
+        <h2>From Training Data to Training Infrastructure</h2>
+        <p>
+          Generative LLMs learn from large mixed corpora such as filtered web text, books, Wikipedia, and
+          RLHF alignment sets. This artifact focuses on the <strong>infrastructure stack</strong> that turns
+          those datasets into a deployed generative model.
+        </p>
+      </div>
+      <div class="bridge-grid">
+        <article class="bridge-card">
+          <div class="bridge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v3H4V7zm0 5h16v3H4v-3zm0 5h16v3H4v-3z" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="8.5" r="1" fill="currentColor"/><circle cx="7" cy="13.5" r="1" fill="currentColor"/><circle cx="7" cy="18.5" r="1" fill="currentColor"/></svg>
+          </div>
+          <div class="bridge-kicker">Data foundation</div>
+          <h3>What the model learns from</h3>
+          <ul>
+            <li>Weighted mix of filtered web, books, and Wikipedia</li>
+            <li>SFT demonstrations and RLHF preference rankings</li>
+            <li>English-heavy coverage and quality-filter skew</li>
+            <li>Static cutoffs, hallucination risk, contamination</li>
+          </ul>
+        </article>
+        <article class="bridge-card accent">
+          <div class="bridge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="7" height="16" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="4" width="7" height="16" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 8h2M5.5 12h2M16.5 8h2M16.5 12h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="bridge-kicker">Infrastructure</div>
+          <h3>What it costs to train</h3>
+          <ul>
+            <li>Data acquisition, cleaning, and storage pipelines</li>
+            <li>GPU / TPU clusters and interconnect bandwidth</li>
+            <li>Electricity and cooling for multi-week runs</li>
+            <li>Calendar time from data prep through deployment</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Training cluster visuals">
+      <div class="section-header">
+        <h2>Infrastructure in View</h2>
+        <p>
+          A cluster snapshot and an animated training-run demo show how data, compute, and energy move together
+          during a foundation-model job.
+        </p>
+      </div>
+      <div class="visual-panel">
+        <figure class="cluster-still" id="cluster-still">
+          <div class="cluster-stage">
+            <img src="assets/training-cluster.jpg" alt="Stylized AI training cluster with GPU racks and monitoring screens" width="960" height="540" loading="lazy" />
+            <div class="cluster-overlay" aria-hidden="true"></div>
+            <button class="hotspot racks" type="button" data-tip="gpu" aria-label="GPU racks hotspot" style="left:12%; top:28%; width:28%; height:52%;"></button>
+            <button class="hotspot monitor" type="button" data-tip="monitor" aria-label="Monitoring screen hotspot" style="left:42%; top:18%; width:34%; height:42%;"></button>
+            <button class="hotspot flow" type="button" data-tip="flow" aria-label="Data flow hotspot" style="left:58%; top:55%; width:32%; height:30%;"></button>
+            <div class="cluster-tip" id="cluster-tip" hidden></div>
+          </div>
+          <figcaption>Hover or click highlighted zones: GPU racks, monitoring, and data/energy flow</figcaption>
+        </figure>
+        <div class="train-run" aria-label="Animated training run demo">
+          <div class="train-run-head">
+            <h3>Training run (illustrative)</h3>
+            <span class="run-chip">Step <span class="run-step">0</span>k</span>
+          </div>
+          <svg class="run-svg" viewBox="0 0 360 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="rackGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2dd4bf"></stop>
+                <stop offset="100%" stop-color="#0f766e"></stop>
+              </linearGradient>
+              <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#67e8f9" stop-opacity="0"></stop>
+                <stop offset="50%" stop-color="#67e8f9" stop-opacity="1"></stop>
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="220" rx="12" fill="#0f172a"></rect>
+            <text x="24" y="28" fill="#94a3b8" font-size="10" font-family="Segoe UI, sans-serif">GPU racks</text>
+            <g class="rack-group">
+              <rect class="rack" x="24" y="40" width="20" height="100" rx="3" fill="url(#rackGlow)"></rect>
+              <rect class="rack" x="52" y="32" width="20" height="108" rx="3" fill="url(#rackGlow)"></rect>
+              <rect class="rack" x="80" y="48" width="20" height="92" rx="3" fill="url(#rackGlow)"></rect>
+              <rect class="rack" x="108" y="36" width="20" height="104" rx="3" fill="url(#rackGlow)"></rect>
+              <rect class="rack" x="136" y="44" width="20" height="96" rx="3" fill="url(#rackGlow)"></rect>
+            </g>
+            <path class="flow-pipe" d="M160 90 C190 90, 200 70, 230 70" fill="none" stroke="url(#flowGrad)" stroke-width="2.5"></path>
+            <path class="flow-pipe delay" d="M160 110 C195 110, 205 130, 230 130" fill="none" stroke="url(#flowGrad)" stroke-width="2.5"></path>
+            <g class="pulse-dots">
+              <circle cx="175" cy="88" r="3.5" fill="#67e8f9"></circle>
+              <circle cx="195" cy="95" r="3" fill="#5eead4"></circle>
+              <circle cx="210" cy="75" r="3" fill="#67e8f9"></circle>
+              <circle cx="175" cy="112" r="3" fill="#fbbf24"></circle>
+            </g>
+            <rect x="222" y="36" width="122" height="100" rx="8" fill="#1e293b" stroke="#334155"></rect>
+            <text x="234" y="54" fill="#94a3b8" font-size="10" font-family="Segoe UI, sans-serif">Loss curve</text>
+            <polyline class="loss-line" points="234,72 250,80 266,90 282,98 298,108 314,114 334,118" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"></polyline>
+            <circle class="loss-tip" cx="334" cy="118" r="3.5" fill="#7dd3fc"></circle>
+            <text x="24" y="168" fill="#94a3b8" font-size="10" font-family="Segoe UI, sans-serif">GPU util</text>
+            <rect x="24" y="176" width="150" height="10" rx="5" fill="#334155"></rect>
+            <rect class="util-bar" x="24" y="176" width="150" height="10" rx="5" fill="#2dd4bf"></rect>
+            <text x="190" y="168" fill="#94a3b8" font-size="10" font-family="Segoe UI, sans-serif">Energy draw</text>
+            <rect x="190" y="176" width="150" height="10" rx="5" fill="#334155"></rect>
+            <rect class="energy-bar" x="190" y="176" width="150" height="10" rx="5" fill="#f59e0b"></rect>
+            <text x="24" y="208" fill="#64748b" font-size="9" font-family="Segoe UI, sans-serif">Data + compute + energy loop during pre-training</text>
+          </svg>
+          <p class="demo-caption">Animated demo of a training run (illustrative GIF-style loop)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pipeline" aria-label="LLM training pipeline">
+      <div class="section-header">
+        <h2>Key Steps: LLM Training Pipeline</h2>
+        <p>
+          Click each stage to inspect what happens, which resources dominate cost, and how the stage connects to
+          ChatGPT-style model development.
+        </p>
+      </div>
+
+      <div class="pipeline-shell">
+        <div class="pipeline-flow" role="list" id="pipeline-flow"></div>
+        <div class="pipeline-detail" id="pipeline-detail"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Resource cost categories">
+      <div class="section-header">
+        <h2>Primary Resource Categories &amp; Costs</h2>
+        <p>
+          Four cost pillars drive generative AI training economics. Figures below are
+          <strong>public estimates or reported ranges</strong> used for illustration, not audited invoices.
+        </p>
+      </div>
+
+      <div class="resource-grid" id="resource-grid"></div>
+    </section>
+
+    <section class="section" aria-label="Model training examples">
+      <div class="section-header">
+        <h2>Model Examples: Reported Training Footprints</h2>
+        <p>
+          Comparing publicly discussed footprints for major generative AI families helps communicate scale
+          differences in data, compute, and cost.
+        </p>
+      </div>
+
+      <div class="model-grid" id="model-grid"></div>
+    </section>
+
+    <section class="section" aria-label="Cost stack visualization">
+      <div class="section-header">
+        <h2>Where Cost Accumulates</h2>
+        <p>
+          A simplified stack view of how data work, cluster time, and energy compound before a model reaches users.
+        </p>
+      </div>
+
+      <div class="cost-stack" id="cost-stack" aria-label="Illustrative cost share bars">
+        <div class="stack-track">
+          <div class="stack-row data" style="--bar:55%; --delay:0s">
+            <span>Data acquisition &amp; cleaning</span><strong>~5–15%</strong>
+          </div>
+        </div>
+        <div class="stack-track">
+          <div class="stack-row compute" style="--bar:100%; --delay:0.12s">
+            <span>GPU / accelerator compute</span><strong>~55–70%</strong>
+          </div>
+        </div>
+        <div class="stack-track">
+          <div class="stack-row energy" style="--bar:70%; --delay:0.24s">
+            <span>Energy &amp; cooling</span><strong>~10–20%</strong>
+          </div>
+        </div>
+        <div class="stack-track">
+          <div class="stack-row people" style="--bar:65%; --delay:0.36s">
+            <span>People, tooling, evaluation</span><strong>~10–20%</strong>
+          </div>
+        </div>
+      </div>
+      <p class="stack-note">
+        Share ranges are illustrative planning heuristics for large foundation-model runs. Exact splits vary by lab,
+        hardware generation, and whether alignment (SFT/RLHF) is counted with pre-training.
+      </p>
+    </section>
+
+    <section class="section" aria-label="Data quality and infrastructure spend">
+      <div class="section-header">
+        <h2>Why Data Quality Still Drives Infrastructure Spend</h2>
+        <p>
+          Training-data quality choices explain why infrastructure spend is not just about more GPUs.
+        </p>
+      </div>
+      <div class="insight-grid">
+        <article class="insight-card">
+          <img class="insight-thumb" src="assets/icon-data.jpg" alt="" width="64" height="64" loading="lazy" />
+          <h3>Filtering burns compute early</h3>
+          <p>
+            Deduplication (for example MinHashLSH) and quality classifiers shrink noisy Common Crawl pools before
+            pre-training. Better filters raise data-prep cost but reduce wasted GPU epochs on boilerplate.
+          </p>
+        </article>
+        <article class="insight-card">
+          <img class="insight-thumb" src="assets/icon-compute.jpg" alt="" width="64" height="64" loading="lazy" />
+          <h3>Alignment is a second training bill</h3>
+          <p>
+            SFT and RLHF use smaller datasets (~tens of thousands of ranked examples) but still need dedicated
+            cluster time, human labeling budgets, and repeated evaluation loops after the base model exists.
+          </p>
+        </article>
+        <article class="insight-card">
+          <img class="insight-thumb" src="assets/icon-energy.jpg" alt="" width="64" height="64" loading="lazy" />
+          <h3>Reliability work continues after deploy</h3>
+          <p>
+            Static cutoffs, hallucinations, and contamination risk mean teams invest in RAG, decontamination tests,
+            and human review. Those are ongoing infrastructure and process costs, not one-time training fees.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Design rationale and summary">
+      <div class="section-header">
+        <h2>Summary &amp; Design Rationale</h2>
+        <p>Explanatory notes for portfolio reviewers: what the graphic communicates and why it is structured this way.</p>
+      </div>
+
+      <div class="rationale-grid">
+        <article class="rationale-card">
+          <h3>Main points</h3>
+          <ul>
+            <li>LLM training is a staged pipeline from data collection through deployment.</li>
+            <li>Cost is dominated by accelerator compute, with meaningful shares for energy, data work, and people.</li>
+            <li>Public model families differ in openness and disclosed scale, but all require multi-resource coordination.</li>
+            <li>Data quality decisions directly change how efficiently infrastructure is used.</li>
+          </ul>
+        </article>
+        <article class="rationale-card">
+          <h3>Key considerations</h3>
+          <ul>
+            <li>Published dollar and energy numbers are estimates; labs rarely release full invoices.</li>
+            <li>Post-training (SFT/RLHF) and inference serving are separate cost centers from pre-training.</li>
+            <li>Accessibility: stages are keyboard-focusable, captions explain charts, and contrast stays high.</li>
+          </ul>
+        </article>
+        <article class="rationale-card">
+          <h3>Design choices</h3>
+          <ul>
+            <li>Left-to-right pipeline emphasizes sequence and ownership of each stage.</li>
+            <li>Resource cards isolate data, compute, energy, and time as the assignment’s required categories.</li>
+            <li>Model cards give concrete examples (GPT-4 class, LLaMA, Claude/Gemini class) without implying identical disclosures.</li>
+            <li>Visual language matches Artifacts 1–2 so the portfolio feels like one coherent body of work.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>AI Infrastructure Visual Framework · Portfolio Artifact 3</p>
+      <p>
+        <a href="../neural-networks/">Back to Neural Network Components</a>
+        ·
+        <a href="../">Algorithm Types</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const stageIcons = {
+      collect: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7a2 2 0 012-2h12a2 2 0 012 2v2H4V7zm0 4h16v6a2 2 0 01-2 2H6a2 2 0 01-2-2v-6z" stroke="currentColor" stroke-width="1.8"/><path d="M8 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      filter: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16l-6 7v5l-4 2v-7L4 5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      pretrain: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="8" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="6" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="8" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="16" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 9.5L10.5 7.5M13.5 7.5L16 9.5M7.5 14L11 8.5M16.5 14L13 8.5" stroke="currentColor" stroke-width="1.3"/></svg>`,
+      sft: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19V6.5A1.5 1.5 0 016.5 5H14l5 5v9A1.5 1.5 0 0117.5 19H5z" stroke="currentColor" stroke-width="1.8"/><path d="M14 5v4h4M8 13h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      rlhf: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 11V7a2 2 0 114 0v4M11 11V6a2 2 0 114 0v5M15 11V8a2 2 0 114 0v7c0 3-2 5-5 5H9c-2.5 0-4-1.5-4-4v-2a2 2 0 012-2h0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+      eval: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5h4l2 3h10v11H4z" stroke="currentColor" stroke-width="1.8"/><path d="M9 14l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      deploy: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4v6c0 4.5-3.2 7.5-8 8-4.8-.5-8-3.5-8-8V7l8-4z" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 11l3 2M12 11l-3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`
+    };
+
+    const stages = [
+      {
+        id: "collect",
+        num: "01",
+        title: "Data Collection",
+        blurb: "Gather web scrapes, licensed corpora, code, and human-created prompts.",
+        detail: "Teams assemble publicly crawled text, licensed datasets, code repositories, and custom instructional examples. For ChatGPT-class systems this includes filtered Common Crawl, WebText-style sources, books, Wikipedia, and later SFT/RLHF prompts.",
+        resources: "Data acquisition licenses, crawler infra, storage",
+        cost: "Upfront and recurring data spend; storage grows with token volume."
+      },
+      {
+        id: "filter",
+        num: "02",
+        title: "Filter & Deduplicate",
+        blurb: "Remove noise, duplicates, and low-quality pages before training.",
+        detail: "Quality classifiers, language filters, PII scrubbing, and MinHash-style deduplication shrink raw terabytes into a trainable mix. Weighted sampling then upsamples higher-quality sources during epochs.",
+        resources: "CPU/GPU prep jobs, data engineering time",
+        cost: "Prep compute is smaller than pre-training but prevents wasted accelerator hours."
+      },
+      {
+        id: "pretrain",
+        num: "03",
+        title: "Pre-training",
+        blurb: "Train the base transformer on next-token prediction at massive scale.",
+        detail: "The foundation model learns general language patterns over hundreds of billions to trillions of tokens. This stage dominates GPU count, interconnect bandwidth, wall-clock weeks, and energy draw.",
+        resources: "Thousands of accelerators, high-speed fabric, cooling",
+        cost: "Usually the largest single line item in foundation-model budgets."
+      },
+      {
+        id: "sft",
+        num: "04",
+        title: "Supervised Fine-Tuning",
+        blurb: "Teach instruction following with human demonstrations.",
+        detail: "Human-written prompt/response pairs steer the base model toward helpful, formatted answers. Dataset size is far smaller than pre-training, but iteration cycles and labeling quality matter.",
+        resources: "Labeling teams, mid-size GPU jobs",
+        cost: "People cost rises; compute is moderate relative to pre-training."
+      },
+      {
+        id: "rlhf",
+        num: "05",
+        title: "Preference Alignment",
+        blurb: "Optimize with human preference rankings (RLHF / similar methods).",
+        detail: "Comparisons of model outputs train a reward model or preference objective so the system refuses unsafe requests and adopts a conversational tone. This is the alignment stage highlighted in InstructGPT/ChatGPT literature.",
+        resources: "Annotators, reward-model training, policy optimization",
+        cost: "Adds weeks of calendar time and specialized talent, not only FLOPs."
+      },
+      {
+        id: "eval",
+        num: "06",
+        title: "Evaluation & Safety",
+        blurb: "Benchmark, red-team, and check for contamination or regressions.",
+        detail: "Held-out tests, safety evaluations, and decontamination checks verify generalization. Risks such as benchmark leakage and hallucination require ongoing eval infrastructure.",
+        resources: "Eval clusters, safety reviewers, monitoring tools",
+        cost: "Continuous cost; underfunding here shows up as production incidents."
+      },
+      {
+        id: "deploy",
+        num: "07",
+        title: "Deploy & Serve",
+        blurb: "Ship inference endpoints, scaling, and retrieval add-ons.",
+        detail: "Serving GPUs, caching, rate limits, and optional RAG layers turn the trained weights into a product. Inference spend can eventually exceed one-time training cost at high traffic.",
+        resources: "Inference accelerators, networking, ops",
+        cost: "Operational OpEx; scales with users rather than training epochs."
+      }
+    ];
+
+    const resources = [
+      {
+        id: "data",
+        title: "Datasets",
+        img: "assets/icon-data.jpg",
+        points: [
+          "Licensed corpora, crawling, and storage for multi-terabyte text pools",
+          "Cleaning, deduplication, and mix-weight design before any GPU pre-training",
+          "Human SFT/RLHF annotation budgets for alignment data"
+        ],
+        callout: "ChatGPT-style mixes weight filtered crawl heavily, then books and Wikipedia for depth."
+      },
+      {
+        id: "compute",
+        title: "Compute Power",
+        img: "assets/icon-compute.jpg",
+        points: [
+          "Large GPU/TPU pods with fast interconnect for model-parallel training",
+          "Checkpointing, fault tolerance, and long-running job orchestration",
+          "Separate capacity for pre-training, fine-tuning, and eval sweeps"
+        ],
+        callout: "Public reporting often frames frontier pre-training as the dominant capital cost."
+      },
+      {
+        id: "energy",
+        title: "Energy",
+        img: "assets/icon-energy.jpg",
+        points: [
+          "Electricity for accelerators plus facility cooling overhead (PUE)",
+          "Multi-week continuous draws during foundation-model runs",
+          "Carbon and utility cost implications for sustainability reporting"
+        ],
+        callout: "Energy cost tracks utilization; idle reserved clusters still burn budget."
+      },
+      {
+        id: "time",
+        title: "Time",
+        img: "assets/icon-time.jpg",
+        points: [
+          "Months of data prep and experiment iteration before a final run",
+          "Weeks to months of wall-clock pre-training depending on cluster size",
+          "Additional cycles for SFT, preference tuning, safety eval, and rollout"
+        ],
+        callout: "Calendar time is a strategic cost: delayed launch and opportunity cost matter."
+      }
+    ];
+
+    const models = [
+      {
+        name: "GPT-4 class (OpenAI)",
+        tag: "Closed frontier",
+        accent: "#0f766e",
+        facts: [
+          "Builds on GPT-3/InstructGPT lineage with large-scale pre-training plus alignment",
+          "Exact parameter and token counts not fully public; industry estimates place training spend in the tens of millions of USD",
+          "ChatGPT productization adds serving, moderation, and continuous eval costs"
+        ]
+      },
+      {
+        name: "LLaMA 2 (Meta)",
+        tag: "Open weights",
+        accent: "#0891b2",
+        facts: [
+          "Public technical report: models up to 70B parameters trained on about 2T tokens",
+          "Open release shifts some cost to the community for fine-tuning and hosting",
+          "Useful benchmark for comparing disclosed token scale vs closed systems"
+        ]
+      },
+      {
+        name: "Claude / Gemini class",
+        tag: "Frontier peers",
+        accent: "#b45309",
+        facts: [
+          "Anthropic Claude and Google Gemini follow similar multi-stage pipelines: pre-train, align, evaluate, serve",
+          "Disclosures emphasize safety processes and multimodal data mixes more than full dollar ledgers",
+          "Illustrates that competitors share the same resource categories even when recipes differ"
+        ]
+      }
+    ];
+
+    const flow = document.getElementById("pipeline-flow");
+    const detail = document.getElementById("pipeline-detail");
+
+    flow.innerHTML = stages.map((s, i) => `
+      <button class="pipe-stage${i === 0 ? " active" : ""}" data-id="${s.id}" role="listitem" type="button">
+        <span class="pipe-head">
+          <span class="pipe-icon">${stageIcons[s.id]}</span>
+          <span class="pipe-head-text">
+            <span class="pipe-num">${s.num}</span>
+            <strong>${s.title}</strong>
+          </span>
+        </span>
+        <span class="pipe-blurb">${s.blurb}</span>
+      </button>
+    `).join("");
+
+    function showStage(id) {
+      const s = stages.find((x) => x.id === id) || stages[0];
+      document.querySelectorAll(".pipe-stage").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.id === s.id);
+      });
+      detail.innerHTML = `
+        <div class="detail-title">
+          <span class="detail-icon">${stageIcons[s.id]}</span>
+          <h3>${s.title}</h3>
+        </div>
+        <p>${s.detail}</p>
+        <div class="detail-meta">
+          <div><span>Resources in focus</span><p>${s.resources}</p></div>
+          <div><span>Cost signal</span><p>${s.cost}</p></div>
+        </div>
+      `;
+    }
+
+    flow.querySelectorAll(".pipe-stage").forEach((btn) => {
+      btn.addEventListener("click", () => showStage(btn.dataset.id));
+    });
+    showStage("collect");
+
+    document.getElementById("resource-grid").innerHTML = resources.map((r) => `
+      <article class="resource-card ${r.id}">
+        <img class="resource-thumb" src="${r.img}" alt="" width="96" height="96" loading="lazy" />
+        <h3>${r.title}</h3>
+        <ul>${r.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+        <p class="resource-callout">${r.callout}</p>
+      </article>
+    `).join("");
+
+    document.getElementById("model-grid").innerHTML = models.map((m) => `
+      <article class="model-card" style="--model-accent:${m.accent}">
+        <div class="model-visual" aria-hidden="true">
+          <span class="model-orb"></span>
+          <span class="model-orb delay"></span>
+        </div>
+        <div class="model-tag">${m.tag}</div>
+        <h3>${m.name}</h3>
+        <ul>${m.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
+      </article>
+    `).join("");
+
+    const stepEl = document.querySelector(".run-step");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (stepEl) {
+      if (reduceMotion) {
+        stepEl.textContent = "240";
+      } else {
+        let step = 0;
+        setInterval(() => {
+          step = step >= 240 ? 0 : step + 8;
+          stepEl.textContent = String(step);
+        }, 140);
+      }
+    }
+
+    const costStack = document.getElementById("cost-stack");
+    if (costStack) {
+      if (reduceMotion) {
+        costStack.classList.add("is-inview");
+      } else if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              costStack.classList.add("is-inview");
+              io.disconnect();
+            }
+          });
+        }, { threshold: 0.35 });
+        io.observe(costStack);
+      } else {
+        costStack.classList.add("is-inview");
+      }
+    }
+
+    const tipCopy = {
+      gpu: "GPU racks: accelerators do the heavy matrix math during pre-training and fine-tuning.",
+      monitor: "Monitoring: loss curves and job health screens track whether the run is converging.",
+      flow: "Data and energy flow: tokens move into the model while electricity and cooling keep the cluster online."
+    };
+    const tipEl = document.getElementById("cluster-tip");
+    const hotspots = document.querySelectorAll(".hotspot");
+
+    function showTip(key, activeBtn) {
+      if (!tipEl) return;
+      tipEl.hidden = false;
+      tipEl.textContent = tipCopy[key] || "";
+      hotspots.forEach((h) => h.classList.toggle("is-active", h === activeBtn));
+    }
+
+    function clearTip() {
+      if (!tipEl) return;
+      tipEl.hidden = true;
+      tipEl.textContent = "";
+      hotspots.forEach((h) => h.classList.remove("is-active"));
+    }
+
+    hotspots.forEach((btn) => {
+      btn.addEventListener("mouseenter", () => showTip(btn.dataset.tip, btn));
+      btn.addEventListener("focus", () => showTip(btn.dataset.tip, btn));
+      btn.addEventListener("click", () => showTip(btn.dataset.tip, btn));
+      btn.addEventListener("mouseleave", () => {
+        if (document.activeElement !== btn) clearTip();
+      });
+      btn.addEventListener("blur", clearTip);
+    });
+  </script>
+</body>
+</html>
