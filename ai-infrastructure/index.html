@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Infrastructure: LLM Training Process &amp; Costs</title>
-  <meta name="description" content="Visual portfolio artifact illustrating generative AI LLM training steps and resource costs for data, compute, energy, and time." />
+  <meta name="description" content="Visual framework of generative AI LLM training steps and resource costs for data, compute, energy, and time." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -33,7 +33,7 @@
           <strong>resource costs</strong> behind generative AI models such as GPT-4, LLaMA, Claude, and Gemini:
           data pipelines, compute clusters, energy use, and calendar time.
         </p>
-        <div class="hero-meta" aria-label="Artifact focus">
+        <div class="hero-meta" aria-label="Page focus">
           <span class="pill">Training Pipeline</span>
           <span class="pill">Data · Compute · Energy · Time</span>
         </div>
@@ -56,7 +56,7 @@
         <h2>From Training Data to Training Infrastructure</h2>
         <p>
           Generative LLMs learn from large mixed corpora such as filtered web text, books, Wikipedia, and
-          RLHF alignment sets. This artifact focuses on the <strong>infrastructure stack</strong> that turns
+          RLHF alignment sets. This page focuses on the <strong>infrastructure stack</strong> that turns
           those datasets into a deployed generative model.
         </p>
       </div>
@@ -112,7 +112,7 @@
         </figure>
         <div class="train-run" aria-label="Animated training run demo">
           <div class="train-run-head">
-            <h3>Training run (illustrative)</h3>
+            <h3>Training run demo</h3>
             <span class="run-chip">Step <span class="run-step">0</span>k</span>
           </div>
           <svg class="run-svg" viewBox="0 0 360 220" aria-hidden="true">
@@ -156,7 +156,7 @@
             <rect class="energy-bar" x="190" y="176" width="150" height="10" rx="5" fill="#f59e0b"></rect>
             <text x="24" y="208" fill="#64748b" font-size="9" font-family="Segoe UI, sans-serif">Data + compute + energy loop during pre-training</text>
           </svg>
-          <p class="demo-caption">Animated demo of a training run (illustrative GIF-style loop)</p>
+          <p class="demo-caption">Animated view of data, compute, and energy during a training job</p>
         </div>
       </div>
     </section>
@@ -208,32 +208,78 @@
         </p>
       </div>
 
-      <div class="cost-stack" id="cost-stack" aria-label="Illustrative cost share bars">
-        <div class="stack-track">
-          <div class="stack-row data" style="--bar:55%; --delay:0s">
-            <span>Data acquisition &amp; cleaning</span><strong>~5–15%</strong>
+      <div class="cost-stack" id="cost-stack" aria-label="Cost share bars">
+        <div class="stack-item" style="--bar:10%; --delay:0s">
+          <div class="stack-meta">
+            <span>Datasets (acquire, clean, store)</span>
+            <strong>~5–15%</strong>
           </div>
+          <div class="stack-track"><div class="stack-fill data"></div></div>
         </div>
-        <div class="stack-track">
-          <div class="stack-row compute" style="--bar:100%; --delay:0.12s">
-            <span>GPU / accelerator compute</span><strong>~55–70%</strong>
+        <div class="stack-item" style="--bar:62%; --delay:0.12s">
+          <div class="stack-meta">
+            <span>Compute power (accelerators)</span>
+            <strong>~55–70%</strong>
           </div>
+          <div class="stack-track"><div class="stack-fill compute"></div></div>
         </div>
-        <div class="stack-track">
-          <div class="stack-row energy" style="--bar:70%; --delay:0.24s">
-            <span>Energy &amp; cooling</span><strong>~10–20%</strong>
+        <div class="stack-item" style="--bar:14%; --delay:0.24s">
+          <div class="stack-meta">
+            <span>Energy &amp; cooling</span>
+            <strong>~10–20%</strong>
           </div>
+          <div class="stack-track"><div class="stack-fill energy"></div></div>
         </div>
-        <div class="stack-track">
-          <div class="stack-row people" style="--bar:65%; --delay:0.36s">
-            <span>People, tooling, evaluation</span><strong>~10–20%</strong>
+        <div class="stack-item" style="--bar:14%; --delay:0.36s">
+          <div class="stack-meta">
+            <span>Time (calendar + iteration cycles)</span>
+            <strong>~10–20%</strong>
           </div>
+          <div class="stack-track"><div class="stack-fill time"></div></div>
         </div>
       </div>
-      <p class="stack-note">
-        Share ranges are illustrative planning heuristics for large foundation-model runs. Exact splits vary by lab,
-        hardware generation, and whether alignment (SFT/RLHF) is counted with pre-training.
-      </p>
+      <p class="stack-note">Illustrative share ranges for planning; not audited invoices.</p>
+    </section>
+
+    <section class="section" aria-label="Reported evidence and sources">
+      <div class="section-header">
+        <h2>Reported Evidence</h2>
+        <p>
+          Public disclosures and commonly cited figures that anchor the demos above.
+          Closed labs still withhold full dollar ledgers.
+        </p>
+      </div>
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <div class="evidence-kicker">LLaMA 2 (Meta, 2023)</div>
+          <h3>Disclosed training scale</h3>
+          <ul>
+            <li>Models up to 70B parameters</li>
+            <li>About 2 trillion tokens of pre-training data</li>
+            <li>Open technical report documents token and parameter scale</li>
+          </ul>
+          <a href="https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/" target="_blank" rel="noopener">Meta LLaMA 2 publication</a>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-kicker">GPT-3 / InstructGPT lineage</div>
+          <h3>Scale and alignment stages</h3>
+          <ul>
+            <li>GPT-3 paper: 175B parameters; large filtered web + books + Wikipedia mix</li>
+            <li>InstructGPT / ChatGPT path adds SFT and RLHF after pre-training</li>
+            <li>Shows why compute cost is not one job: pre-train, then alignment jobs</li>
+          </ul>
+          <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">InstructGPT paper (arXiv)</a>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-kicker">Classification note</div>
+          <h3>Generative model vs training method</h3>
+          <ul>
+            <li>Generative AI describes what the model produces (text, code, images)</li>
+            <li>Training can mix unsupervised / self-supervised pre-training with supervised SFT and preference tuning</li>
+            <li>Infrastructure costs follow the method stages, not only the generative label</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <section class="section" aria-label="Data quality and infrastructure spend">
@@ -271,10 +317,10 @@
       </div>
     </section>
 
-    <section class="section" aria-label="Design rationale and summary">
+    <section class="section" aria-label="Summary">
       <div class="section-header">
-        <h2>Summary &amp; Design Rationale</h2>
-        <p>Explanatory notes for portfolio reviewers: what the graphic communicates and why it is structured this way.</p>
+        <h2>Summary</h2>
+        <p>What the framework shows and how it informs infrastructure decisions.</p>
       </div>
 
       <div class="rationale-grid">
@@ -282,26 +328,27 @@
           <h3>Main points</h3>
           <ul>
             <li>LLM training is a staged pipeline from data collection through deployment.</li>
-            <li>Cost is dominated by accelerator compute, with meaningful shares for energy, data work, and people.</li>
+            <li>Cost is dominated by accelerator compute, with meaningful shares for energy, data work, and calendar time.</li>
             <li>Public model families differ in openness and disclosed scale, but all require multi-resource coordination.</li>
             <li>Data quality decisions directly change how efficiently infrastructure is used.</li>
           </ul>
         </article>
         <article class="rationale-card">
-          <h3>Key considerations</h3>
+          <h3>Challenges &amp; knowledge gained</h3>
           <ul>
-            <li>Published dollar and energy numbers are estimates; labs rarely release full invoices.</li>
-            <li>Post-training (SFT/RLHF) and inference serving are separate cost centers from pre-training.</li>
-            <li>Accessibility: stages are keyboard-focusable, captions explain charts, and contrast stays high.</li>
+            <li>Closed models rarely publish full invoices, so costs use disclosed scale plus estimates.</li>
+            <li>Generative capability is not the same thing as a single training methodology.</li>
+            <li>SFT/RLHF and serving can rival pre-training as ongoing cost centers.</li>
+            <li>Energy and calendar time matter alongside GPU count when planning runs.</li>
           </ul>
         </article>
         <article class="rationale-card">
-          <h3>Design choices</h3>
+          <h3>Design choices &amp; future use</h3>
           <ul>
-            <li>Left-to-right pipeline emphasizes sequence and ownership of each stage.</li>
-            <li>Resource cards isolate data, compute, energy, and time as the assignment’s required categories.</li>
-            <li>Model cards give concrete examples (GPT-4 class, LLaMA, Claude/Gemini class) without implying identical disclosures.</li>
-            <li>Visual language matches Artifacts 1–2 so the portfolio feels like one coherent body of work.</li>
+            <li>Left-to-right pipeline shows sequence; resource cards isolate data, compute, energy, and time.</li>
+            <li>Evidence links sit beside demos so sources stay distinct from stylization.</li>
+            <li>Prefer API/fine-tune vs full pre-train by comparing disclosed token/compute scale and serving OpEx.</li>
+            <li>Budget evaluation, decontamination, and energy alongside GPUs, not after the fact.</li>
           </ul>
         </article>
       </div>
@@ -310,7 +357,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>AI Infrastructure Visual Framework · Portfolio Artifact 3</p>
+      <p>AI Infrastructure Visual Framework</p>
       <p>
         <a href="../neural-networks/">Back to Neural Network Components</a>
         ·
@@ -449,9 +496,9 @@
         tag: "Closed frontier",
         accent: "#0f766e",
         facts: [
-          "Builds on GPT-3/InstructGPT lineage with large-scale pre-training plus alignment",
-          "Exact parameter and token counts not fully public; industry estimates place training spend in the tens of millions of USD",
-          "ChatGPT productization adds serving, moderation, and continuous eval costs"
+          "Builds on GPT-3/InstructGPT lineage: large self-supervised pre-training, then supervised fine-tuning and preference alignment",
+          "Exact GPT-4 train token/parameter totals are not fully public; treat dollar figures as industry estimates, not invoices",
+          "Product cost continues after training through serving GPUs, moderation, and evaluation"
         ]
       },
       {
@@ -459,9 +506,9 @@
         tag: "Open weights",
         accent: "#0891b2",
         facts: [
-          "Public technical report: models up to 70B parameters trained on about 2T tokens",
-          "Open release shifts some cost to the community for fine-tuning and hosting",
-          "Useful benchmark for comparing disclosed token scale vs closed systems"
+          "Public report: models up to 70B parameters trained on about 2T tokens",
+          "Open release shifts fine-tune and hosting cost to downstream users while Meta absorbs pre-training",
+          "Best public benchmark in this set for comparing disclosed token scale"
         ]
       },
       {
@@ -469,9 +516,9 @@
         tag: "Frontier peers",
         accent: "#b45309",
         facts: [
-          "Anthropic Claude and Google Gemini follow similar multi-stage pipelines: pre-train, align, evaluate, serve",
-          "Disclosures emphasize safety processes and multimodal data mixes more than full dollar ledgers",
-          "Illustrates that competitors share the same resource categories even when recipes differ"
+          "Same resource categories (data, compute, energy, time) even when recipes and safety stacks differ",
+          "Training methods still span pre-train + alignment; generative output type does not equal one learning method",
+          "Disclosures emphasize safety and multimodal mixes more than full cost ledgers"
         ]
       }
     ];
