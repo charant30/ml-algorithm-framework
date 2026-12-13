@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainable AI: Transparency for Generative LLMs</title>
+  <meta name="description" content="Visual framework of Explainable AI challenges, industry techniques, and validation metrics for generative models such as GPT, Claude, Gemini, and LLaMA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#challenges">Skip to explainability challenges</a>
+
+  <nav class="portfolio-nav" aria-label="Portfolio artifacts">
+    <div class="container inner">
+      <a class="nav-brand" href="../">ML Portfolio Artifacts</a>
+      <div class="nav-links">
+        <a href="../">1. Algorithm Types</a>
+        <a href="../neural-networks/">2. Neural Network Components</a>
+        <a href="../ai-infrastructure/">3. AI Infrastructure</a>
+        <a class="active" href="./">4. Explainability</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Explainable AI for Generative LLMs</h1>
+        <p class="lede">
+          A visual framework of <strong>why LLM decisions are hard to interpret</strong>,
+          <strong>how industry teams improve transparency</strong>, and
+          <strong>how validation plus metrics support trustworthy deployment</strong>
+          for models such as GPT, Claude, Gemini, and LLaMA.
+        </p>
+        <div class="hero-meta" aria-label="Page focus">
+          <span class="pill">XAI Challenges</span>
+          <span class="pill">Industry Techniques</span>
+          <span class="pill">Validation &amp; Metrics</span>
+        </div>
+      </div>
+      <figure class="hero-visual hero-svg-wrap" aria-hidden="true">
+        <svg class="hero-diagram" viewBox="0 0 520 300" role="img" aria-label="Diagram from opaque model to explained output with validation">
+          <defs>
+            <linearGradient id="heroGlow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.15" />
+            </linearGradient>
+          </defs>
+          <rect width="520" height="300" rx="18" fill="#0b1a24" />
+          <rect x="28" y="48" width="130" height="90" rx="12" fill="url(#heroGlow)" stroke="#334155" />
+          <text x="93" y="88" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="Segoe UI, sans-serif">Black-box</text>
+          <text x="93" y="108" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">LLM</text>
+          <path d="M168 93 H220" stroke="#67e8f9" stroke-width="2" marker-end="url(#arrow)" />
+          <rect x="228" y="40" width="150" height="106" rx="12" fill="#122433" stroke="#0f766e" />
+          <text x="303" y="68" text-anchor="middle" fill="#5eead4" font-size="11" font-family="Segoe UI, sans-serif">Explanation layer</text>
+          <text x="303" y="92" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="Segoe UI, sans-serif">Attention · CoT</text>
+          <text x="303" y="112" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="Segoe UI, sans-serif">Probing · Cards</text>
+          <path d="M388 93 H430" stroke="#fbbf24" stroke-width="2" />
+          <rect x="438" y="56" width="54" height="74" rx="10" fill="#1e293b" stroke="#f59e0b" />
+          <text x="465" y="98" text-anchor="middle" fill="#fde68a" font-size="11" font-family="Segoe UI, sans-serif">Trust</text>
+          <rect x="28" y="180" width="464" height="88" rx="12" fill="#102033" stroke="#334155" />
+          <text x="48" y="214" fill="#94a3b8" font-size="12" font-family="Segoe UI, sans-serif">Validation loop</text>
+          <text x="48" y="238" fill="#e2e8f0" font-size="13" font-family="Segoe UI, sans-serif">Evals · red teaming · metrics · human review</text>
+          <circle class="pulse-dot" cx="400" cy="228" r="6" fill="#2dd4bf" />
+          <circle class="pulse-dot delay" cx="430" cy="228" r="6" fill="#38bdf8" />
+          <circle class="pulse-dot delay2" cx="460" cy="228" r="6" fill="#fbbf24" />
+        </svg>
+      </figure>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" aria-label="What explainable AI is and why it matters">
+      <div class="section-header">
+        <h2>Explainable AI &amp; Why Transparency Matters</h2>
+        <p>
+          Explainable AI (XAI) makes model outputs and decision pathways understandable to people who must
+          use, audit, or be affected by them. For generative LLMs, transparency is critical wherever answers
+          influence high-stakes choices.
+        </p>
+      </div>
+      <div class="bridge-grid why-grid">
+        <article class="bridge-card accent">
+          <div class="bridge-kicker">Definition</div>
+          <h3>What XAI means here</h3>
+          <ul>
+            <li>Clarify <em>what</em> the model answered and <em>why that answer is plausible</em></li>
+            <li>Surface uncertainty, sources, and failure modes where possible</li>
+            <li>Support accountability without claiming full brain-like introspection</li>
+          </ul>
+        </article>
+        <article class="bridge-card">
+          <div class="bridge-kicker">Healthcare · Finance · Law</div>
+          <h3>Why sectors care</h3>
+          <ul>
+            <li>Clinicians need reasons that can be checked against guidelines</li>
+            <li>Lenders and insurers face fairness and audit requirements</li>
+            <li>Legal and compliance teams need traceable rationales for advice-like outputs</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Classification of explainability approaches">
+      <div class="section-header">
+        <h2>How This Framework Classifies Explainability</h2>
+        <p>
+          Categories below separate <strong>when</strong> an explanation is produced,
+          <strong>how much</strong> of the model it covers, and <strong>who</strong> it is for.
+          Generative capability (what the model produces) is not the same as an explanation method.
+        </p>
+      </div>
+      <div class="class-grid">
+        <article class="class-card">
+          <div class="class-kicker">By timing</div>
+          <h3>Intrinsic vs post-hoc</h3>
+          <p><strong>Intrinsic:</strong> models or interfaces designed to expose steps (for example structured reasoning traces).</p>
+          <p><strong>Post-hoc:</strong> tools applied after a prediction (saliency, probes, feature attribution).</p>
+        </article>
+        <article class="class-card">
+          <div class="class-kicker">By scope</div>
+          <h3>Local vs global</h3>
+          <p><strong>Local:</strong> explains one answer or one prompt.</p>
+          <p><strong>Global:</strong> summarizes typical behavior across a task, risk area, or model version.</p>
+        </article>
+        <article class="class-card">
+          <div class="class-kicker">By audience</div>
+          <h3>Builder · auditor · end user</h3>
+          <p>Developers need mechanistic clues; auditors need evidence and metrics; end users need plain-language justifications and caveats.</p>
+        </article>
+      </div>
+      <p class="class-note">
+        Classification rationale: sorting by timing, scope, and audience prevents mixing "the model can write text"
+        with "we can verify why this text was produced." Capability and explanation method stay separate categories.
+      </p>
+    </section>
+
+    <section class="section" id="challenges" aria-label="Challenges in explainability">
+      <div class="section-header">
+        <h2>Challenges in Explaining Generative Models</h2>
+        <p>
+          Click a challenge to inspect why it persists for GPT-, Claude-, Gemini-, and LLaMA-class systems.
+        </p>
+      </div>
+      <div class="challenge-layout">
+        <div class="challenge-tabs" role="tablist" aria-label="Explainability challenges">
+          <button class="challenge-tab active" role="tab" aria-selected="true" data-challenge="opacity">Opacity &amp; complexity</button>
+          <button class="challenge-tab" role="tab" aria-selected="false" data-challenge="posthoc">Post-hoc trust gap</button>
+          <button class="challenge-tab" role="tab" aria-selected="false" data-challenge="bias">Data quality &amp; bias</button>
+          <button class="challenge-tab" role="tab" aria-selected="false" data-challenge="regulatory">Regulatory pressure</button>
+        </div>
+        <article class="challenge-panel" id="challenge-panel" aria-live="polite">
+          <h3>Opacity &amp; complexity</h3>
+          <p>
+            Outputs emerge from billions of parameters and non-linear interactions. No single neuron or layer
+            fully "owns" an answer, so complete mechanistic stories remain rare even as models improve.
+          </p>
+          <ul>
+            <li>Distributed representations resist one-factor explanations</li>
+            <li>Scale makes exhaustive inspection impractical</li>
+            <li>Future gains still face the same distributed structure</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Relationship map from challenges to trust">
+      <div class="section-header">
+        <h2>From Challenge to Trust: Relationship Map</h2>
+        <p>
+          A left-to-right flow shows how obstacles connect to techniques, then to validation and metrics that
+          support deployment decisions.
+        </p>
+      </div>
+      <div class="flow-map" aria-label="Explainability relationship flow">
+        <div class="flow-step">
+          <span class="flow-num">1</span>
+          <h3>Challenges</h3>
+          <p>Opacity, weak post-hoc fidelity, biased data, accountability gaps</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step">
+          <span class="flow-num">2</span>
+          <h3>Techniques</h3>
+          <p>Attention views, probing, chain-of-thought, model cards, open research</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step">
+          <span class="flow-num">3</span>
+          <h3>Validation</h3>
+          <p>Evals, red teams, human review, consistency checks on explanations</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step accent">
+          <span class="flow-num">4</span>
+          <h3>Trust outcome</h3>
+          <p>Documented limits, measurable reliability, safer high-stakes use</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Industry explainability techniques">
+      <div class="section-header">
+        <h2>Current Solutions &amp; Industry Techniques</h2>
+        <p>
+          Leading labs combine product-facing explanations with research on interpretability and public documentation.
+        </p>
+      </div>
+      <div class="evidence-grid org-grid">
+        <article class="evidence-card">
+          <div class="evidence-kicker">OpenAI</div>
+          <h3>Evals, system cards, reasoning traces</h3>
+          <ul>
+            <li>Published system / model cards describing capabilities and limits</li>
+            <li>Evaluation harnesses and safety testing before broader release</li>
+            <li>Models that expose step-by-step reasoning users can inspect</li>
+          </ul>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-kicker">Anthropic</div>
+          <h3>Constitutional AI &amp; interpretability</h3>
+          <ul>
+            <li>Constitutional AI makes value constraints more explicit in training</li>
+            <li>Research on circuits and feature-level interpretability</li>
+            <li>Product emphasis on helpful, honest, harmless behavior with stated principles</li>
+          </ul>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-kicker">Google · Gemini</div>
+          <h3>Model cards &amp; responsible AI tooling</h3>
+          <ul>
+            <li>Model cards and Responsible AI documentation for transparency</li>
+            <li>Safety filters and evaluation suites around generative products</li>
+            <li>Attribution and grounding features that link answers to sources where available</li>
+          </ul>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-kicker">Meta · LLaMA</div>
+          <h3>Open weights enable external scrutiny</h3>
+          <ul>
+            <li>Public technical reports with training and evaluation detail</li>
+            <li>Open weights let outside researchers probe and visualize behavior</li>
+            <li>Community tooling for attention maps, probing, and eval reproduction</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="technique-grid">
+        <article class="insight-card">
+          <h3>Attention visualization &amp; probing</h3>
+          <p>
+            Heatmaps and probes show which tokens or features a model emphasizes. They are useful clues, not
+            complete proof of "why" an answer formed.
+          </p>
+        </article>
+        <article class="insight-card">
+          <h3>Chain-of-thought &amp; ask-to-explain</h3>
+          <p>
+            Prompting models to reason step by step, or to explain a prior answer, surfaces intermediate logic
+            users can critique. Treat explanations as evidence to check, not oracle truth.
+          </p>
+        </article>
+        <article class="insight-card">
+          <h3>Documentation &amp; governance</h3>
+          <p>
+            Model cards, usage policies, and release notes communicate intended use, known risks, and evaluation
+            coverage to non-technical stakeholders.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Interactive explanation demos">
+      <div class="section-header">
+        <h2>Seeing Explanations in Practice</h2>
+        <p>
+          Two lightweight demos: a local attention-style highlight over input tokens, and a chain-of-thought
+          walkthrough that users can step through.
+        </p>
+      </div>
+      <div class="visual-panel xai-demos">
+        <div class="train-run" aria-label="Attention style demo">
+          <div class="train-run-head">
+            <h3>Local attention view</h3>
+            <span class="run-chip">Token focus</span>
+          </div>
+          <div class="attn-demo" id="attn-demo">
+            <p class="attn-prompt">Prompt: <em>Should this loan application be flagged for review?</em></p>
+            <div class="attn-tokens" id="attn-tokens" aria-label="Highlighted input tokens"></div>
+            <p class="demo-caption">Darker tokens mark higher relative attention weight in this stylized local view.</p>
+          </div>
+        </div>
+        <div class="train-run" aria-label="Chain of thought demo">
+          <div class="train-run-head">
+            <h3>Chain-of-thought steps</h3>
+            <button type="button" class="run-chip cot-btn" id="cot-next">Next step</button>
+          </div>
+          <ol class="cot-steps" id="cot-steps">
+            <li class="is-active">Identify the user question and required decision type.</li>
+            <li>Pull relevant constraints (policy, risk thresholds, missing fields).</li>
+            <li>Weigh evidence for and against the candidate answer.</li>
+            <li>State the recommendation plus uncertainty and what a human should check.</li>
+          </ol>
+          <p class="demo-caption">Step-by-step reasoning makes intermediate claims reviewable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Validation and performance metrics">
+      <div class="section-header">
+        <h2>Validation &amp; Performance Metrics</h2>
+        <p>
+          Explanations alone do not prove reliability. Validation processes and metrics test whether models
+          behave as claimed and whether explanations remain useful under stress.
+        </p>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card">
+          <h3>Validation processes</h3>
+          <ul>
+            <li>Held-out and adversarial evaluation sets</li>
+            <li>Red teaming for safety and policy failures</li>
+            <li>Human expert review on high-stakes samples</li>
+            <li>Regression tests when models or prompts change</li>
+          </ul>
+        </article>
+        <article class="metric-card">
+          <h3>Performance &amp; trust metrics</h3>
+          <ul>
+            <li>Task accuracy / win rate against baselines</li>
+            <li>Factuality, citation correctness, hallucination rate</li>
+            <li>Toxicity, bias, and refusal appropriateness</li>
+            <li>Explanation usefulness and consistency scores</li>
+          </ul>
+        </article>
+        <article class="metric-card accent">
+          <h3>How they reinforce XAI</h3>
+          <ul>
+            <li>Metrics quantify reliability claims in model cards</li>
+            <li>Failed evals reveal where explanations are misleading</li>
+            <li>Together they turn transparency into accountable practice</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Reported evidence and sources">
+      <div class="section-header">
+        <h2>Reported Evidence</h2>
+        <p>
+          Public documentation and research that anchor the techniques above. Closed labs still withhold full
+          internal interpretability ledgers.
+        </p>
+      </div>
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <div class="evidence-kicker">OpenAI</div>
+          <h3>System cards &amp; eval practice</h3>
+          <ul>
+            <li>Public system cards describe risks, evaluations, and mitigations</li>
+            <li>Separates claimed capability from measured safety behavior</li>
+          </ul>
+          <a href="https://openai.com/index/openai-o1-system-card/" target="_blank" rel="noopener">OpenAI o1 System Card</a>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-kicker">Anthropic</div>
+          <h3>Constitutional AI</h3>
+          <ul>
+            <li>Documents a principles-based training approach for safer assistants</li>
+            <li>Makes alignment constraints more inspectable than opaque reward-only stacks</li>
+          </ul>
+          <a href="https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback" target="_blank" rel="noopener">Constitutional AI research</a>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-kicker">Meta · Google</div>
+          <h3>Open reports &amp; model cards</h3>
+          <ul>
+            <li>LLaMA reports enable external probing and reproduced evals</li>
+            <li>Model cards communicate intended use and known limits to non-specialists</li>
+          </ul>
+          <a href="https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/" target="_blank" rel="noopener">LLaMA 2 publication</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Summary and reflection">
+      <div class="section-header">
+        <h2>Summary &amp; Reflection</h2>
+        <p>Key points from the graphic, classification choices, challenges faced, and how the design supports trust.</p>
+      </div>
+      <div class="rationale-grid">
+        <article class="rationale-card">
+          <h3>Main points</h3>
+          <ul>
+            <li>XAI makes generative LLM outputs understandable enough for scrutiny in high-stakes domains.</li>
+            <li>Core obstacles include opacity, post-hoc fidelity gaps, data bias, and regulatory accountability.</li>
+            <li>Industry responses combine attention/probing tools, chain-of-thought interfaces, and public documentation.</li>
+            <li>Validation and metrics turn transparency claims into measurable reliability.</li>
+          </ul>
+        </article>
+        <article class="rationale-card">
+          <h3>Challenges &amp; knowledge gained</h3>
+          <ul>
+            <li>Challenge: explanations can sound convincing while diverging from true internals.</li>
+            <li>Challenge: closed models limit what outsiders can verify.</li>
+            <li>Knowledge: classify by timing, scope, and audience before comparing techniques.</li>
+            <li>Knowledge: evals and human review are part of explainability, not optional extras.</li>
+          </ul>
+        </article>
+        <article class="rationale-card">
+          <h3>Design choices &amp; future use</h3>
+          <ul>
+            <li>Relationship flow links challenges → techniques → validation → trust.</li>
+            <li>Interactive demos show local vs step-wise explanations without claiming full interpretability.</li>
+            <li>Evidence links keep stylized visuals distinct from disclosed sources.</li>
+            <li>Future decisions: require metrics and review gates wherever LLM answers affect people.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Explainable AI Visual Framework</p>
+      <p>
+        <a href="../ai-infrastructure/">Back to AI Infrastructure</a>
+        ·
+        <a href="../neural-networks/">Neural Network Components</a>
+        ·
+        <a href="../">Algorithm Types</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const challenges = {
+      opacity: {
+        title: "Opacity & complexity",
+        body: "Outputs emerge from billions of parameters and non-linear interactions. No single neuron or layer fully owns an answer, so complete mechanistic stories remain rare even as models improve.",
+        bullets: [
+          "Distributed representations resist one-factor explanations",
+          "Scale makes exhaustive inspection impractical",
+          "Future gains still face the same distributed structure"
+        ]
+      },
+      posthoc: {
+        title: "Post-hoc trust gap",
+        body: "Many explanations are generated after the answer. They may be plausible and still fail to mirror the computation that produced the output, which can inflate false confidence.",
+        bullets: [
+          "Saliency and verbal rationales can be unfaithful",
+          "Users may over-trust fluent explanations",
+          "Faithfulness checks belong beside explanation UIs"
+        ]
+      },
+      bias: {
+        title: "Data quality & bias",
+        body: "Training corpora carry noise, gaps, and social bias. Those imperfections reappear in answers and in the stories models tell about their answers.",
+        bullets: [
+          "Skewed data yields skewed justifications",
+          "Under-represented groups face higher error risk",
+          "Data documentation is part of explainability work"
+        ]
+      },
+      regulatory: {
+        title: "Regulatory pressure",
+        body: "Healthcare, finance, and law increasingly expect audit trails, fairness evidence, and clear accountability when automated systems influence decisions.",
+        bullets: [
+          "Stakeholders need actionable, not cryptic, rationales",
+          "Documentation and metrics support compliance reviews",
+          "Human oversight remains required for consequential uses"
+        ]
+      }
+    };
+
+    const panel = document.getElementById("challenge-panel");
+    const tabs = document.querySelectorAll(".challenge-tab");
+
+    function renderChallenge(key) {
+      const item = challenges[key];
+      if (!item || !panel) return;
+      panel.innerHTML = `
+        <h3>${item.title}</h3>
+        <p>${item.body}</p>
+        <ul>${item.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+      `;
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        renderChallenge(tab.dataset.challenge);
+      });
+    });
+
+    const tokens = [
+      { t: "income", w: 0.35 },
+      { t: "credit-history", w: 0.92 },
+      { t: "employment", w: 0.55 },
+      { t: "requested-amount", w: 0.78 },
+      { t: "region", w: 0.22 },
+      { t: "prior-flags", w: 0.84 }
+    ];
+    const tokenBox = document.getElementById("attn-tokens");
+    if (tokenBox) {
+      tokenBox.innerHTML = tokens
+        .map((tok) => {
+          const alpha = 0.18 + tok.w * 0.72;
+          return `<span class="attn-token" style="--w:${alpha}" title="relative weight ${tok.w.toFixed(2)}">${tok.t}</span>`;
+        })
+        .join("");
+    }
+
+    const cotSteps = document.querySelectorAll("#cot-steps li");
+    const cotBtn = document.getElementById("cot-next");
+    let cotIndex = 0;
+    if (cotBtn && cotSteps.length) {
+      cotBtn.addEventListener("click", () => {
+        cotSteps[cotIndex].classList.remove("is-active");
+        cotIndex = (cotIndex + 1) % cotSteps.length;
+        cotSteps[cotIndex].classList.add("is-active");
+      });
+    }
+  </script>
+</body>
+</html>
