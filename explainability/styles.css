@@ -1343,3 +1343,126 @@ a { color: var(--teal); }
 @media (prefers-reduced-motion: reduce) {
   .pulse-dot { animation: none !important; }
 }
+
+/* Visual enhancement extensions */
+.card-thumb,
+.insight-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--line);
+}
+
+.visual-panel.xai-demos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.xai-demos .train-run {
+  margin: 0;
+}
+
+.attn-scan-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin: 0.35rem 0 0.55rem;
+  display: block;
+}
+
+.scan-bar {
+  animation: scanSweep 2.4s ease-in-out infinite;
+}
+
+@keyframes scanSweep {
+  0% { transform: translateX(-60px); opacity: 0.2; }
+  40% { opacity: 1; }
+  100% { transform: translateX(360px); opacity: 0.2; }
+}
+
+.trust-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 0.55rem;
+}
+
+.ev-fill {
+  transform-origin: left center;
+  animation: evGrow 3.2s ease-in-out infinite;
+}
+
+.ev-fill.f1 { animation-delay: 0s; }
+.ev-fill.f2 { animation-delay: 0.35s; }
+.ev-fill.f3 { animation-delay: 0.7s; }
+
+@keyframes evGrow {
+  0%, 15% { transform: scaleX(0.25); opacity: 0.55; }
+  45%, 70% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(0.35); opacity: 0.6; }
+}
+
+.trust-arc {
+  animation: trustFill 3.2s ease-in-out infinite;
+}
+
+@keyframes trustFill {
+  0%, 15% { stroke-dashoffset: 220; }
+  45%, 70% { stroke-dashoffset: 70; }
+  100% { stroke-dashoffset: 200; }
+}
+
+.trust-label {
+  animation: trustLabel 3.2s ease-in-out infinite;
+}
+
+@keyframes trustLabel {
+  0%, 15% { opacity: 0.45; }
+  45%, 70% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+.attn-token {
+  animation: tokenPulse 2.8s ease-in-out infinite;
+}
+
+.attn-token:nth-child(2),
+.attn-token:nth-child(4),
+.attn-token:nth-child(6) {
+  animation-delay: 0.4s;
+}
+
+@keyframes tokenPulse {
+  0%, 100% { filter: brightness(1); transform: translateY(0); }
+  50% { filter: brightness(1.12); transform: translateY(-1px); }
+}
+
+#xai-pipeline .cluster-stage {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+@media (max-width: 1000px) {
+  .xai-demos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-bar,
+  .ev-fill,
+  .trust-arc,
+  .trust-label,
+  .attn-token {
+    animation: none !important;
+  }
+
+  .ev-fill { transform: scaleX(1); opacity: 1; }
+  .trust-arc { stroke-dashoffset: 70; }
+}
